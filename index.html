@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
+<title>MILANO — Mehr Halt. Mehr Style.</title>
+<style>
+:root{--blue:#1680ff;--cyan:#76cfff;--bg:#050914;--text:#f7faff;--muted:#a9bad4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{height:68px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:#070d19;border-bottom:1px solid #1c3b64}
+.logo{font-size:28px;font-weight:1000;font-style:italic;letter-spacing:1px}.logo span{color:var(--blue)}
+header small{font-size:11px;letter-spacing:3px;color:#a8c9ef;font-weight:bold}
+.video-stage{min-height:calc(100svh - 68px);padding:24px 4vw 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 40%,#123b78 0%,#09162d 45%,#030711 82%)}
+.video-frame{width:min(1120px,100%);position:relative;border:1px solid #2c65a0;border-radius:20px;overflow:hidden;background:#02050a;box-shadow:0 20px 70px #0009,0 0 42px #0878ff44}
+#promo{width:100%;height:auto;max-height:76svh;display:block;object-fit:contain;background:#02050a}
+.video-overlay{position:absolute;inset:auto 0 0;padding:16px 18px;background:linear-gradient(transparent,#020817dd);display:flex;justify-content:space-between;align-items:end;gap:12px}
+.video-overlay strong{font-size:13px;letter-spacing:2px}
+.sound-button,.retry-button{border:1px solid #79c7ff;border-radius:999px;background:#0d3264;color:white;padding:11px 17px;font-weight:800;cursor:pointer;box-shadow:0 0 20px #1680ff55}
+.sound-button:hover,.retry-button:hover{background:#1455a0}
+.status{min-height:22px;margin:12px 0 0;text-align:center;color:#b9d8fa;font-size:13px}
+#shop{display:none;scroll-margin-top:0;background:radial-gradient(ellipse at 78% 12%,#12376b 0,transparent 42%),linear-gradient(140deg,#080f1d,#050914);padding:clamp(55px,8vw,100px) 7vw;min-height:100svh}
+#shop.visible{display:block;animation:shopIn .8s ease both}
+@keyframes shopIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.shop-inner{max-width:1180px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:4px;font-weight:900;color:var(--cyan)}
+h1{font-size:clamp(43px,7vw,78px);line-height:.96;letter-spacing:-3px;margin:15px 0 18px}
+h1 span{color:var(--blue);font-style:italic}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:35px}
+.product-visual{min-height:410px;border:1px solid #244c7c;border-radius:28px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 48%,#15549c,#0b1a31 57%,#060c17);box-shadow:inset 0 0 65px #167dff22}
+.product-visual:before,.product-visual:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #4baaff44;border-radius:50%;animation:orbit 18s linear infinite}
+.product-visual:after{width:340px;height:340px;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.can{z-index:1;width:155px;height:270px;border-radius:28px 28px 22px 22px;background:linear-gradient(90deg,#05080e,#27354a 24%,#101a2b 65%,#05080e);border:2px solid #657b9b;box-shadow:25px 28px 50px #000b;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(-5deg);position:relative}
+.can:before{content:"";position:absolute;top:-43px;width:62px;height:45px;border-radius:9px 9px 4px 4px;background:linear-gradient(90deg,#101722,#8295ad,#101722);border:1px solid #94a8c2}
+.can:after{content:"";position:absolute;top:-53px;width:40px;height:12px;border-radius:6px;background:#1a2535}
+.can b{font-size:25px;font-style:italic;text-shadow:0 0 14px #1680ff}.can small{font-size:8px;letter-spacing:2px;color:#c5ddff;margin-top:9px}
+.product-info h2{font-size:clamp(30px,4vw,44px);margin:10px 0}
+.product-info p{color:var(--muted);font-size:16px;line-height:1.7}
+.price{font-size:42px;font-weight:950;margin:22px 0 4px}
+.price-note{font-size:12px;color:#9eb4d2}
+.buy-button{margin-top:22px;padding:16px 26px;border:0;border-radius:999px;background:linear-gradient(100deg,#0872ff,#20a8ff);color:white;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 10px 30px #0872ff44}
+.buy-button:hover{transform:translateY(-2px);box-shadow:0 13px 35px #0872ff77}
+.disclaimer{font-size:12px!important;color:#ffc66e!important;margin-top:18px}
+footer{padding:25px 7vw;border-top:1px solid #1b3556;color:#849bbd;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){header{padding:0 18px}.shop-grid{grid-template-columns:1fr}.product-visual{min-height:330px}.video-stage{padding:12px}.video-frame{border-radius:12px}#promo{max-height:72svh}.video-overlay{padding:10px}.video-overlay strong{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="logo">MIL<span>A</span>NO</div><small>MEHR HALT. MEHR STYLE.</small></header>
+
+<main>
+<section class="video-stage" id="videoTop" aria-label="MILANO Werbespot">
+  <div class="video-frame">
+    <video id="promo" autoplay muted playsinline preload="auto">
+      <source src="werbevideo.mp4" type="video/mp4">
+      Dein Browser unterstützt dieses Video nicht.
+    </video>
+    <div class="video-overlay">
+      <strong>MILANO CAMPAIGN</strong>
+      <button class="sound-button" id="soundBtn" type="button">🔊 Ton einschalten</button>
+    </div>
+  </div>
+  <p class="status" id="status">Der MILANO Werbespot startet automatisch ohne Ton.</p>
+  <button class="retry-button" id="retryBtn" type="button" hidden>▶ Video starten</button>
+</section>
+
+<section id="shop">
+  <div class="shop-inner">
+    <div class="eyebrow">WILLKOMMEN BEI MILANO</div>
+    <h1>DEIN STYLE.<br><span>DEINE REGELN.</span></h1>
+    <div class="shop-grid">
+      <div class="product-visual" aria-label="Gestaltete Produktvorschau MILANO Schaumfestiger">
+        <div class="can"><b>MILANO</b><small>SCHAUMFESTIGER</small><small>STYLING FOAM</small></div>
+      </div>
+      <div class="product-info">
+        <div class="eyebrow">MILANO HAIR · STYLING</div>
+        <h2>MILANO Schaumfestiger</h2>
+        <p>Bring deinen Look in Form. Entdecke den MILANO Schaumfestiger und mach dein Styling zu deinem eigenen Statement.</p>
+        <div class="price">14,99 €</div>
+        <div class="price-note">Preis inklusive gesetzlicher MwSt. – Demo-Produktdarstellung</div>
+        <button class="buy-button" id="buyBtn" type="button">🛒 Jetzt entdecken</button>
+        <p class="disclaimer">Hinweis: Dies ist ein Design-Prototyp. Es gibt noch keine echte Bestell- oder Zahlungsfunktion. Produktdaten, Rezeptur, Füllmenge, Versand und rechtliche Angaben müssen vor einem echten Verkauf ergänzt und geprüft werden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><strong>MILANO</strong><span>© <span id="year"></span> MILANO · Mehr Halt. Mehr Style.</span></footer>
+
+<script>
+const video = document.getElementById('promo');
+const soundBtn = document.getElementById('soundBtn');
+const statusText = document.getElementById('status');
+const retryBtn = document.getElementById('retryBtn');
+const shop = document.getElementById('shop');
+let shopShown = false;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Autoplay mit Ton wird von Browsern oft blockiert. Darum startet der Spot sofort stumm;
+// der Besucher kann den Ton während des Videos mit einem Klick aktivieren.
+function revealShop(){
+  if(shopShown) return;
+  shopShown = true;
+  video.pause();
+  shop.classList.add('visible');
+  statusText.textContent = 'Der Spot ist vorbei – entdecke jetzt den MILANO Schaumfestiger.';
+  setTimeout(()=>shop.scrollIntoView({behavior:'smooth',block:'start'}),350);
+}
+video.addEventListener('ended', revealShop);
+soundBtn.addEventListener('click', async ()=>{
+  video.muted = false;
+  video.volume = 1;
+  soundBtn.textContent = '🔊 Ton ist an';
+  try { if(video.paused) await video.play(); }
+  catch(e) { statusText.textContent = 'Tippe auf Video starten, wenn dein Browser pausiert hat.'; }
+});
+video.addEventListener('error', ()=>{
+  statusText.textContent = 'Das Video konnte nicht geladen werden. Prüfe, ob werbevideo.mp4 neben index.html liegt.';
+  retryBtn.hidden = false;
+});
+retryBtn.addEventListener('click', async ()=>{
+  try { video.currentTime = 0; video.muted = true; await video.play(); retryBtn.hidden = true; }
+  catch(e) { statusText.textContent = 'Video konnte nicht gestartet werden. Bitte Seite neu laden.'; }
+});
+document.getElementById('buyBtn').addEventListener('click', ()=>{
+  alert('MILANO Schaumfestiger · 14,99 €\\nDer Shop ist aktuell eine Vorschau. Echte Bestellungen sind noch nicht aktiviert.');
+});
+video.play().catch(()=>{
+  statusText.textContent = 'Dein Browser blockiert automatisches Abspielen. Drücke auf „Video starten“.';
+  retryBtn.hidden = false;
+});
+</script>
+</body>
+</html>
